@@ -1,0 +1,914 @@
+/* Basic page styles */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color: #28241e;
+    background: #faf5e9;
+    font-family: system-ui,sans-serif;
+    line-height: 1.55;
+}
+
+body {
+    margin: 0;
+}
+
+header,footer {
+    padding: 1rem max(1rem, calc((100% - 1080px) / 2));
+    background: #f0e4d0;
+}
+
+header,nav,.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+header {
+    justify-content: space-between;
+}
+
+.brand {
+    font: bold 1.4rem Georgia,serif;
+    color: #294331;
+    text-decoration: none;
+}
+
+a {
+    color: #77402d;
+}
+
+nav form {
+    display: inline;
+}
+
+main {
+    width: min(1080px, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.5rem 0 3rem;
+}
+
+.hero {
+    padding: clamp(2rem,7vw,5rem);
+    background: #ead8bc;
+    border-radius: 0.8rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem,6vw,4.5rem);
+    margin: 0;
+    line-height: 1.08;
+}
+
+h1,h2,h3 {
+    font-family: Georgia,serif;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(min(100%,235px),1fr));
+    gap: 1rem;
+}
+
+article,details {
+    border: 1px solid #dfcdb5;
+    border-radius: 0.7rem;
+    background: #fffdf6;
+    padding: 1rem;
+}
+
+article img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.35rem;
+}
+
+article h2 {
+    font-size: 1.25rem;
+}
+
+small {
+    color: #5e6247;
+}
+
+/* Buttons and form fields */
+button,.button {
+    display: inline-block;
+    background: #873e29;
+    border: 0;
+    border-radius: 0.35rem;
+    padding: 0.55rem 0.85rem;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+input,select,textarea {
+    border: 1px solid #9b8972;
+    background: white;
+    border-radius: 0.3rem;
+    padding: 0.4rem;
+    font: inherit;
+    max-width: 100%;
+}
+
+label {
+    display: grid;
+    gap: 0.2rem;
+}
+
+label:has(input[type=checkbox]) {
+    display: flex;
+}
+
+.row {
+    align-items: end;
+    margin-block: 0.7rem;
+}
+
+.stack {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 520px;
+    margin-block: 1rem;
+}
+
+.alert {
+    background: #fbe2d5;
+    border-left: 4px solid #873e29;
+    padding: 0.75rem;
+}
+
+#pages {
+    margin-block: 1rem;
+}
+
+meter {
+    display: block;
+    width: 100%;
+}
+
+details {
+    margin-block: 0.5rem;
+}
+
+/* Storefront */
+:root {
+    background: #f8f2e8;
+    color: #24241f;
+}
+
+header {
+    background: #fcf8f0;
+    padding: 1rem max(2rem, calc((100% - 1440px)/2));
+    min-height: 76px;
+}
+
+.brand {
+    color:#263a28;
+    font-size:clamp(1.25rem,2.3vw,2rem);
+}
+
+.brand-mark {
+    font-size:2rem;
+    vertical-align:middle;
+}
+
+nav {
+    gap:1.5rem;
+}
+
+nav a {
+    color:#211f1b;
+    text-decoration:none;
+}
+
+main {
+    width:min(1440px,calc(100% - 3rem));
+}
+
+.hero {
+    min-height:410px;
+    display:flex;
+    align-items:center;
+    padding:3rem;
+    border-radius:0;
+    background:linear-gradient(90deg,#f6e8d7 0%,rgba(246,232,215,.94) 26%,rgba(246,232,215,.12) 66%),url('images/heritage-hero.png') center/cover;
+}
+
+.hero h1 {
+    font-size:clamp(3.1rem,5.6vw,5.3rem);
+    line-height:.98;
+    max-width:550px;
+}
+
+.hero p:not(.eyebrow) {
+    font-size:1.3rem;
+    line-height:1.4;
+}
+
+.eyebrow {
+    font-size:.8rem;
+    letter-spacing:.16em;
+    font-weight:700;
+    color:#596047;
+}
+
+button,.button {
+    background:#963d24;
+    padding:.7rem 1.25rem;
+}
+
+#collection {
+    font-size:2.5rem;
+    border-bottom:1px solid #a59873;
+    margin-bottom:1rem;
+}
+
+#filters {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr auto;
+    align-items:end;
+}
+
+#filters input,#filters select {
+    width:100%;
+    background:transparent;
+}
+
+#cards {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+#cards article {
+    padding:0 0 1rem;
+    border:0;
+    border-radius:0;
+    background:transparent;
+}
+
+#cards article img {
+    border-radius:0;
+    aspect-ratio:4/3;
+}
+
+#cards article h2 {
+    font-size:1.4rem;
+    margin:.35rem 0;
+}
+
+#cards article h2 a {
+    color:#211f1b;
+    text-decoration:none;
+}
+
+#cards article p {
+    margin:.5rem 0;
+}
+
+#cards article strong {
+    color:#963d24;
+    font-size:1.3rem;
+}
+
+#cards article small {
+    display:block;
+    margin-top:.5rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+}
+
+@media(max-width:750px) {
+    header {
+        padding:1rem;
+    }
+
+    main {
+        width:calc(100% - 2rem);
+    }
+
+    nav {
+        gap:.75rem;
+    }
+
+    .hero {
+        min-height:360px;
+        padding:1.5rem;
+        background-position:58% center;
+    }
+
+    #filters {
+        grid-template-columns:1fr 1fr;
+    }
+
+    #filters label:first-child {
+        grid-column:span 2;
+    }
+
+    #cards {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+}
+
+/* Sarawak Heritage Market brand */
+:root {
+    color:#3e2b20;
+    background:#fbf5ec;
+}
+
+body {
+    color:#3e2b20;
+}
+
+header {
+    background:#fbf3e8;
+    border-bottom:1px solid #e6d7c4;
+    padding-top:.35rem;
+    padding-bottom:.35rem;
+}
+
+.brand {
+    display:block;
+    flex:none;
+    line-height:0;
+}
+
+.brand img {
+    display:block;
+    width:176px;
+    height:116px;
+    object-fit:contain;
+    mix-blend-mode:multiply;
+}
+
+nav {
+    gap:1.6rem;
+}
+
+nav a {
+    font-size:.94rem;
+    font-weight:600;
+    color:#4e3524;
+}
+
+nav a:hover {
+    color:#a3672c;
+}
+
+main {
+    width:min(1440px,calc(100% - 4rem));
+    padding-top:1.5rem;
+}
+
+.hero {
+    min-height:470px;
+    background-image:linear-gradient(90deg,#f3e8d8 0%,rgba(243,232,216,.95) 25%,rgba(243,232,216,.07) 68%),url('images/heritage-hero.png');
+}
+
+.hero h1 {
+    color:#493022;
+    font-size:clamp(3.3rem,5.5vw,5.1rem);
+    max-width:590px;
+}
+
+.hero p:not(.eyebrow) {
+    color:#624a37;
+}
+
+.eyebrow {
+    color:#a56d32;
+    font-size:.72rem;
+    letter-spacing:.19em;
+}
+
+button,.button {
+    background:#9a5c2d;
+    color:#fffaf2;
+    border-radius:2px;
+    transition:background .15s ease;
+}
+
+button:hover,.button:hover {
+    background:#6e3d20;
+}
+
+.intro-line {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:1.6rem 0 .2rem;
+    color:#9a714c;
+    font-size:.75rem;
+    letter-spacing:.13em;
+}
+
+.intro-line span:last-child {
+    font-family:Georgia,serif;
+    letter-spacing:0;
+    font-size:1rem;
+    font-style:italic;
+}
+
+#collection {
+    margin-top:.5rem;
+    font-size:clamp(2rem,3vw,2.6rem);
+    border:0;
+    color:#463024;
+}
+
+#filters {
+    gap:.85rem;
+    padding:1rem;
+    background:#f4eadb;
+    border:1px solid #e6d8c5;
+}
+
+#filters label {
+    color:#745a43;
+    font-size:.8rem;
+    font-weight:600;
+}
+
+#filters input,#filters select {
+    background:#fffaf3;
+    border-color:#d8c5ad;
+    min-height:42px;
+}
+
+#cards {
+    gap:1.4rem;
+    margin-top:1.5rem;
+}
+
+#cards article {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+
+#cards article img {
+    width:100%;
+    object-fit:cover;
+    background:#efe2d1;
+}
+
+#cards article small {
+    color:#9e6b41;
+    font-size:.7rem;
+}
+
+#cards article h2 {
+    font-size:1.25rem;
+    line-height:1.25;
+    min-height:2.5em;
+}
+
+#cards article h2 a {
+    color:#3e2b20;
+}
+
+#cards article p:first-of-type {
+    color:#796956;
+    font-size:.88rem;
+    line-height:1.45;
+    flex:1;
+}
+
+#cards article strong {
+    color:#985b31;
+    font-size:1.13rem;
+}
+
+#cards article form {
+    margin-top:auto;
+}
+
+#cards article button {
+    width:100%;
+}
+
+article,details {
+    border-color:#e7d8c4;
+    background:#fffaf3;
+    border-radius:3px;
+}
+
+.story {
+    margin:4rem 0 1rem;
+    padding:3rem 1.5rem;
+    text-align:center;
+    background:#f0e3d1;
+}
+
+.story h2 {
+    font-size:2.5rem;
+    margin:.3rem 0;
+}
+
+.story p:last-child {
+    max-width:650px;
+    margin:1rem auto 0;
+    color:#6b5542;
+}
+
+footer {
+    display:flex;
+    justify-content:space-between;
+    gap:2rem;
+    background:#4c3020;
+    color:#f9eddd;
+    padding:2.5rem max(2rem,calc((100% - 1440px)/2));
+}
+
+footer strong {
+    font:1.4rem Georgia,serif;
+}
+
+footer p {
+    margin:.4rem 0;
+    color:#e2c8a9;
+}
+
+footer span {
+    font-size:.7rem;
+    letter-spacing:.16em;
+}
+
+.stack {
+    background:#fffaf3;
+    padding:1.5rem;
+    border:1px solid #e7d8c4;
+}
+
+.stack input,.stack select,.stack textarea {
+    min-height:42px;
+    border-color:#d8c5ad;
+}
+
+@media(max-width:750px) {
+    .brand img {
+        width:115px;
+        height:76px;
+    }
+
+    header {
+        align-items:center;
+    }
+
+    nav {
+        gap:.6rem;
+    }
+
+    nav a {
+        font-size:.85rem;
+    }
+
+    main {
+        width:calc(100% - 2rem);
+    }
+
+    .hero {
+        min-height:390px;
+    }
+
+    .intro-line span:last-child {
+        display:none;
+    }
+
+    #cards {
+        gap:.9rem;
+    }
+
+    #cards article h2 {
+        font-size:1.05rem;
+    }
+
+    #cards article p:first-of-type {
+        display:none;
+    }
+
+    footer {
+        flex-direction:column;
+    }
+
+}
+
+@media(max-width:500px) {
+    .hero {
+        background-image:linear-gradient(90deg,rgba(246,235,219,.97),rgba(246,235,219,.80) 68%,rgba(246,235,219,.35)),url('images/heritage-hero.png');
+    }
+
+    .hero h1 {
+        font-size:clamp(2.35rem,10vw,3.1rem);
+    }
+
+    .hero p:not(.eyebrow) {
+        font-size:1.05rem;
+    }
+
+}
+
+/* Product images and zoom */
+.image-button, #cards article .image-button {
+    display:block;
+    position:relative;
+    padding:0;
+    width:100%;
+    background:#f2e8da;
+    color:#563b29;
+    cursor:zoom-in;
+}
+
+.image-button img, #cards article .image-button img {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:4 / 3;
+    object-fit:contain;
+}
+
+.image-button span {
+    position:absolute;
+    right:.5rem;
+    bottom:.5rem;
+    padding:.25rem .45rem;
+    background:#fffaf3e8;
+    font-size:.75rem;
+}
+
+.image-viewer {
+    max-width:min(95vw,1100px);
+    max-height:95vh;
+    padding:1rem;
+    border:0;
+    background:#fffaf3;
+    text-align:center;
+}
+
+.image-viewer::backdrop {
+    background:rgba(30,22,16,.85);
+}
+
+.image-viewer img {
+    display:block;
+    max-width:100%;
+    max-height:78vh;
+    margin:auto;
+    object-fit:contain;
+}
+
+.image-viewer p {
+    margin:.5rem;
+}
+
+.close-image {
+    display:block;
+    margin-left:auto;
+    font-size:1.5rem;
+    padding:.15rem .7rem;
+}
+
+.alternate-view {
+    max-width:500px;
+    margin-top:2rem;
+}
+
+.back-link {
+    display:inline-block;
+    margin:0 0 1.3rem;
+    color:#7c593d;
+    font-size:.9rem;
+}
+
+/* Product details */
+.product-detail {
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(2rem,5vw,5rem);
+    align-items:start;
+}
+
+.gallery-stage {
+    position:relative;
+    background:#f1e7d9;
+}
+
+.gallery .image-button img {
+    aspect-ratio:4/3;
+    width:100%;
+    object-fit:contain;
+}
+
+.gallery-arrow {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:2.7rem;
+    height:2.7rem;
+    padding:0;
+    border-radius:50%;
+    background:#fffaf3e8;
+    color:#4b3021;
+    font-size:2rem;
+    line-height:1;
+}
+
+.gallery-arrow:hover {
+    background:#fff;
+    color:#7c3f1c;
+}
+
+.gallery-arrow.previous {
+    left:.75rem;
+}
+
+.gallery-arrow.next {
+    right:.75rem;
+}
+
+.gallery-counter {
+    text-align:center;
+    font-size:.85rem;
+    color:#785c44;
+}
+
+.image-note {
+    color:#806f5f;
+    font-size:.8rem;
+    text-align:center;
+}
+
+.product-copy h1 {
+    font-size:clamp(2rem,3.2vw,3rem);
+    line-height:1.1;
+    margin:.4rem 0 1rem;
+}
+
+.product-copy h2 {
+    font-size:1.3rem;
+    margin-top:2rem;
+}
+
+.product-copy p {
+    line-height:1.7;
+}
+
+.product-price {
+    color:#985b31;
+    font-size:1.55rem;
+}
+
+#cards article p:first-of-type {
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:3;
+    overflow:hidden;
+}
+
+@media(max-width:750px) {
+    .product-detail {
+        grid-template-columns:1fr;
+        gap:1rem;
+    }
+
+}
+
+@media(max-width:750px) {
+    #cards article p:first-of-type {
+        display:none;
+    }
+
+}
+
+/* A compact emblem and typeset wordmark blend into the warm header. */
+header {
+    padding-top:.75rem;
+    padding-bottom:.75rem;
+}
+
+.brand {
+    display:inline-flex;
+    align-items:center;
+    gap:.75rem;
+    line-height:1;
+    color:#51341f;
+}
+
+.brand-emblem {
+    display:block;
+    position:relative;
+    width:68px;
+    height:68px;
+    overflow:hidden;
+    flex:none;
+    mix-blend-mode:multiply;
+    clip-path:inset(0 0 6px 0);
+}
+
+.brand .brand-emblem img {
+    position:absolute;
+    width:160px;
+    height:120px;
+    max-width:none;
+    left:-46px;
+    top:-6px;
+    object-fit:fill;
+    filter:contrast(1.12) brightness(1.09);
+}
+
+.brand-wordmark {
+    display:grid;
+    gap:.35rem;
+    font:700 1.55rem/1 Georgia,serif;
+    letter-spacing:.01em;
+}
+
+.brand-wordmark small {
+    font:600 .65rem/1 system-ui,sans-serif;
+    color:#987047;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+}
+
+.gallery-arrow {
+    display:grid;
+    place-items:center;
+    line-height:1;
+}
+
+.gallery-arrow svg {
+    display:block;
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.spec-list {
+    padding-left:1.2rem;
+    color:#654d3b;
+    line-height:1.9;
+}
+
+@media(max-width:750px) {
+    .brand-emblem {
+        width:52px;
+        height:52px;
+    }
+
+    .brand .brand-emblem img {
+        width:123px;
+        height:92px;
+        left:-35px;
+        top:-5px;
+    }
+
+    .brand-wordmark {
+        font-size:1.2rem;
+    }
+
+    .brand-wordmark small {
+        font-size:.55rem;
+    }
+
+}
+
+/* Center the sign-in page */
+.auth-page {
+    max-width: 480px;
+    margin: 4rem auto;
+    text-align: center;
+}
+
+.auth-page h1 {
+    margin-bottom: 1.5rem;
+}
+
+.auth-page .stack {
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.auth-page .stack button {
+    width: 100%;
+}
+
+.auth-page > p {
+    margin-top: 1.5rem;
+}
+

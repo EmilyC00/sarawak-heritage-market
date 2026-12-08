@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "\.(sql|md)$|^(config|mail)\.local\.php$|^mail\.php$">
+Require all denied
+</FilesMatch>

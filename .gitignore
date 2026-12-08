@@ -1,0 +1,4 @@
+config.local.php
+mail.local.php
+product-details-backup*.json
+*.log
