@@ -1,0 +1,23 @@
+<?php
+return [
+    'Pua Kumbu Table Runner' => 'Lay the fringe just beyond the centre setting so the border is visible from both ends of the table.',
+    'Iban Weave Cushion Cover' => 'Turn the cushion slightly on a plain chair to draw attention to the central motif.',
+    'Woven Wall Panel' => 'Leave a little bare wall around the panel so the outer border reads clearly.',
+    'Handwoven Placemat' => 'Pair it with a small plain plate and leave a strip of patterned cloth visible on each side.',
+    'Geometric Textile Pouch' => 'Clip the tassel end toward the opening of your tote so the pouch is easy to find.',
+    'Beaded Bracelet' => 'Try it beside a plain sleeve so the colours read as a single band around the wrist.',
+    'Beaded Collar Necklace' => 'A simple round neckline leaves room for the fringe to sit flat.',
+    'Seed Bead Earrings' => 'Wear your hair tucked behind one ear to show the full drop and its movement.',
+    'Beaded Key Ring' => 'Loop it onto a frequently used key to make the set easier to spot in a bag.',
+    'Beaded Bag Charm' => 'Fasten it near the base of a handle so the strands hang against the side of the bag.',
+    'Rattan Basket' => 'Place it beside the sofa to gather small loose items between uses.',
+    'Rattan Coaster Set' => 'Set one at each place and keep the spare coasters together on a tray.',
+    'Woven Storage Tray' => 'Use it near the door as a landing place for keys and a wallet.',
+    'Rattan Market Bag' => 'Pair the open weave with a plain fabric pouch for smaller essentials.',
+    'Rattan Small Bowl' => 'Keep it on a bedside table to collect a watch or loose change at the end of the day.',
+    'Wooden Hornbill' => 'Set it side-on at the end of a row of books to bring the curve of the beak into view.',
+    'Carved Wooden Spoon' => 'Rest it across a shallow display tray with the carved handle facing outward.',
+    'Carved Desk Ornament' => 'Leave a clear space around the silhouette so the carved edges stand out.',
+    'Engraved Wooden Box' => 'Turn the engraved lid toward the light to bring out the shallow lines across the surface.',
+    'Wooden Leaf Pendant' => 'Wear it against a single-colour shirt to show the outline of the leaf.',
+];

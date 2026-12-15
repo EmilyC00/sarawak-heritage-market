@@ -1,0 +1,159 @@
+/* Storefront layer: header, hero, filters and product grid layout. */
+/* Storefront */
+:root {
+    background: #f8f2e8;
+    color: #24241f;
+}
+
+header {
+    background: #fcf8f0;
+    padding: 1rem max(2rem, calc((100% - 1440px)/2));
+    min-height: 76px;
+}
+
+.brand {
+    color:#263a28;
+    font-size:clamp(1.25rem,2.3vw,2rem);
+}
+
+.brand-mark {
+    font-size:2rem;
+    vertical-align:middle;
+}
+
+nav {
+    gap:1.5rem;
+}
+
+nav a {
+    color:#211f1b;
+    text-decoration:none;
+}
+
+main {
+    width:min(1440px,calc(100% - 3rem));
+}
+
+.hero {
+    min-height:410px;
+    display:flex;
+    align-items:center;
+    padding:3rem;
+    border-radius:0;
+    background:linear-gradient(90deg,#f6e8d7 0%,rgba(246,232,215,.94) 26%,rgba(246,232,215,.12) 66%),url('../../images/heritage-hero.png') center/cover;
+}
+
+.hero h1 {
+    font-size:clamp(3.1rem,5.6vw,5.3rem);
+    line-height:.98;
+    max-width:550px;
+}
+
+.hero p:not(.eyebrow) {
+    font-size:1.3rem;
+    line-height:1.4;
+}
+
+.eyebrow {
+    font-size:.8rem;
+    letter-spacing:.16em;
+    font-weight:700;
+    color:#596047;
+}
+
+button,.button {
+    background:#963d24;
+    padding:.7rem 1.25rem;
+}
+
+#collection {
+    font-size:2.5rem;
+    border-bottom:1px solid #a59873;
+    margin-bottom:1rem;
+}
+
+#filters {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr auto;
+    align-items:end;
+}
+
+#filters input,#filters select {
+    width:100%;
+    background:transparent;
+}
+
+#cards {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+#cards article {
+    padding:0 0 1rem;
+    border:0;
+    border-radius:0;
+    background:transparent;
+}
+
+#cards article img {
+    border-radius:0;
+    aspect-ratio:4/3;
+}
+
+#cards article h2 {
+    font-size:1.4rem;
+    margin:.35rem 0;
+}
+
+#cards article h2 a {
+    color:#211f1b;
+    text-decoration:none;
+}
+
+#cards article p {
+    margin:.5rem 0;
+}
+
+#cards article strong {
+    color:#963d24;
+    font-size:1.3rem;
+}
+
+#cards article small {
+    display:block;
+    margin-top:.5rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+}
+
+@media(max-width:750px) {
+    header {
+        padding:1rem;
+    }
+
+    main {
+        width:calc(100% - 2rem);
+    }
+
+    nav {
+        gap:.75rem;
+    }
+
+    .hero {
+        min-height:360px;
+        padding:1.5rem;
+        background-position:58% center;
+    }
+
+    #filters {
+        grid-template-columns:1fr 1fr;
+    }
+
+    #filters label:first-child {
+        grid-column:span 2;
+    }
+
+    #cards {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+}

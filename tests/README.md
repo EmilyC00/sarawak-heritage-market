@@ -1,0 +1,9 @@
+# Test records
+
+`ASSESSMENT-RESULTS.md` records the 15 tests actually run on 15 December 2026 against an isolated copy of the refactored application and a separate MySQL test database. A local SMTP sink was used; no real email was sent. The file includes the actual outcomes and evidence description for each requirement. `ASSESSMENT-RESULTS-20261208.md` is an older record for the earlier application and does not verify the refactored version.
+
+The restored JavaScript and PHP files are the original local test harness used for the December 2026 runs. They refer to machine-specific `work/` paths, PHP locations and ports; they are provided for review and must be adapted before reuse. They alter stock, accounts, orders and audit records and deliberately create a database trigger. **Use only a newly created disposable database and application copy, never the live database.** Provide local configuration separately and do not commit credentials. The concurrent test needs two separate PHP workers sharing the same test database; the mail failure test uses a separate app copy configured with an unreachable local port.
+
+The first 15 December attempt could not use PHP's session directory and produced cascading failures. The test environment was corrected to use a writable session directory and the suite was rerun; the results file records that second run. The isolated test database was seeded from `database/schema.sql` and `database/seed.sql` and is separate from the WampServer site's data.
+
+Additional checks on 15 December: the local API returned prices in each selected range, and a browser check confirmed the registration password visibility toggle and cart image, price and remove control. Responsive layouts, live deployment, real email delivery and lecturer-assigned rules require separate verification.

@@ -1,0 +1,73 @@
+/* Header brand: emblem and wordmark. */
+/* A compact emblem and typeset wordmark blend into the warm header. */
+header {
+    padding-top:.75rem;
+    padding-bottom:.75rem;
+}
+
+.brand {
+    display:inline-flex;
+    align-items:center;
+    gap:.75rem;
+    line-height:1;
+    color:#51341f;
+}
+
+.brand-emblem {
+    display:block;
+    position:relative;
+    width:68px;
+    height:68px;
+    overflow:hidden;
+    flex:none;
+    mix-blend-mode:multiply;
+    clip-path:inset(0 0 6px 0);
+}
+
+.brand .brand-emblem img {
+    position:absolute;
+    width:160px;
+    height:120px;
+    max-width:none;
+    left:-46px;
+    top:-6px;
+    object-fit:fill;
+    filter:contrast(1.12) brightness(1.09);
+}
+
+.brand-wordmark {
+    display:grid;
+    gap:.35rem;
+    font:700 1.55rem/1 Georgia,serif;
+    letter-spacing:.01em;
+}
+
+.brand-wordmark small {
+    font:600 .65rem/1 system-ui,sans-serif;
+    color:#987047;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+}
+
+@media(max-width:750px) {
+    .brand-emblem {
+        width:52px;
+        height:52px;
+    }
+
+    .brand .brand-emblem img {
+        width:123px;
+        height:92px;
+        left:-35px;
+        top:-5px;
+    }
+
+    .brand-wordmark {
+        font-size:1.2rem;
+    }
+
+    .brand-wordmark small {
+        font-size:.55rem;
+    }
+
+}

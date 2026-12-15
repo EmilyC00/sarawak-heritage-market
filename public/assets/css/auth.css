@@ -1,0 +1,25 @@
+/* Auth: sign-in page. */
+/* Center the sign-in page */
+.auth-page {
+    max-width: 480px;
+    margin: 4rem auto;
+    text-align: center;
+}
+
+.auth-page h1 {
+    margin-bottom: 1.5rem;
+}
+
+.auth-page .stack {
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.auth-page .stack button {
+    width: 100%;
+}
+
+.auth-page > p {
+    margin-top: 1.5rem;
+}

@@ -1,0 +1,299 @@
+/* Brand theme layer: Sarawak Heritage Market colours, hero, cards, footer. */
+/* Sarawak Heritage Market brand */
+:root {
+    color:#3e2b20;
+    background:#fbf5ec;
+}
+
+body {
+    color:#3e2b20;
+}
+
+header {
+    background:#fbf3e8;
+    border-bottom:1px solid #e6d7c4;
+    padding-top:.35rem;
+    padding-bottom:.35rem;
+}
+
+.brand {
+    display:block;
+    flex:none;
+    line-height:0;
+}
+
+.brand img {
+    display:block;
+    width:176px;
+    height:116px;
+    object-fit:contain;
+    mix-blend-mode:multiply;
+}
+
+nav {
+    gap:1.6rem;
+}
+
+nav a {
+    font-size:.94rem;
+    font-weight:600;
+    color:#4e3524;
+}
+
+nav a:hover {
+    color:#a3672c;
+}
+
+main {
+    width:min(1440px,calc(100% - 4rem));
+    padding-top:1.5rem;
+}
+
+.hero {
+    min-height:470px;
+    background-image:linear-gradient(90deg,#f3e8d8 0%,rgba(243,232,216,.95) 25%,rgba(243,232,216,.07) 68%),url('../../images/heritage-hero.png');
+}
+
+.hero h1 {
+    color:#493022;
+    font-size:clamp(3.3rem,5.5vw,5.1rem);
+    max-width:590px;
+}
+
+.hero p:not(.eyebrow) {
+    color:#624a37;
+}
+
+.eyebrow {
+    color:#a56d32;
+    font-size:.72rem;
+    letter-spacing:.19em;
+}
+
+button,.button {
+    background:#9a5c2d;
+    color:#fffaf2;
+    border-radius:2px;
+    transition:background .15s ease;
+}
+
+button:hover,.button:hover {
+    background:#6e3d20;
+}
+
+.intro-line {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:1.6rem 0 .2rem;
+    color:#9a714c;
+    font-size:.75rem;
+    letter-spacing:.13em;
+}
+
+.intro-line span:last-child {
+    font-family:Georgia,serif;
+    letter-spacing:0;
+    font-size:1rem;
+    font-style:italic;
+}
+
+#collection {
+    margin-top:.5rem;
+    font-size:clamp(2rem,3vw,2.6rem);
+    border:0;
+    color:#463024;
+}
+
+#filters {
+    gap:.85rem;
+    padding:1rem;
+    background:#f4eadb;
+    border:1px solid #e6d8c5;
+}
+
+#filters label {
+    color:#745a43;
+    font-size:.8rem;
+    font-weight:600;
+}
+
+#filters input,#filters select {
+    background:#fffaf3;
+    border-color:#d8c5ad;
+    min-height:42px;
+}
+
+#cards {
+    gap:1.4rem;
+    margin-top:1.5rem;
+}
+
+#cards article {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+
+#cards article img {
+    width:100%;
+    object-fit:cover;
+    background:#efe2d1;
+}
+
+#cards article small {
+    color:#9e6b41;
+    font-size:.7rem;
+}
+
+#cards article h2 {
+    font-size:1.25rem;
+    line-height:1.25;
+    min-height:2.5em;
+}
+
+#cards article h2 a {
+    color:#3e2b20;
+}
+
+#cards article p:first-of-type {
+    color:#796956;
+    font-size:.88rem;
+    line-height:1.45;
+    flex:1;
+}
+
+#cards article strong {
+    color:#985b31;
+    font-size:1.13rem;
+}
+
+#cards article form {
+    margin-top:auto;
+}
+
+#cards article button {
+    width:100%;
+}
+
+article,details {
+    border-color:#e7d8c4;
+    background:#fffaf3;
+    border-radius:3px;
+}
+
+.story {
+    margin:4rem 0 1rem;
+    padding:3rem 1.5rem;
+    text-align:center;
+    background:#f0e3d1;
+}
+
+.story h2 {
+    font-size:2.5rem;
+    margin:.3rem 0;
+}
+
+.story p:last-child {
+    max-width:650px;
+    margin:1rem auto 0;
+    color:#6b5542;
+}
+
+footer {
+    display:flex;
+    justify-content:space-between;
+    gap:2rem;
+    background:#4c3020;
+    color:#f9eddd;
+    padding:2.5rem max(2rem,calc((100% - 1440px)/2));
+}
+
+footer strong {
+    font:1.4rem Georgia,serif;
+}
+
+footer p {
+    margin:.4rem 0;
+    color:#e2c8a9;
+}
+
+footer span {
+    font-size:.7rem;
+    letter-spacing:.16em;
+}
+
+.stack {
+    background:#fffaf3;
+    padding:1.5rem;
+    border:1px solid #e7d8c4;
+}
+
+.stack input,.stack select,.stack textarea {
+    min-height:42px;
+    border-color:#d8c5ad;
+}
+
+@media(max-width:750px) {
+    .brand img {
+        width:115px;
+        height:76px;
+    }
+
+    header {
+        align-items:center;
+    }
+
+    nav {
+        gap:.6rem;
+    }
+
+    nav a {
+        font-size:.85rem;
+    }
+
+    main {
+        width:calc(100% - 2rem);
+    }
+
+    .hero {
+        min-height:390px;
+    }
+
+    .intro-line span:last-child {
+        display:none;
+    }
+
+    #cards {
+        gap:.9rem;
+    }
+
+    #cards article h2 {
+        font-size:1.05rem;
+    }
+
+    #cards article p:first-of-type {
+        display:none;
+    }
+
+    footer {
+        flex-direction:column;
+    }
+
+}
+
+@media(max-width:500px) {
+    .hero {
+        background-image:linear-gradient(90deg,rgba(246,235,219,.97),rgba(246,235,219,.80) 68%,rgba(246,235,219,.35)),url('../../images/heritage-hero.png');
+    }
+
+    .hero h1 {
+        font-size:clamp(2.35rem,10vw,3.1rem);
+    }
+
+    .hero p:not(.eyebrow) {
+        font-size:1.05rem;
+    }
+
+}

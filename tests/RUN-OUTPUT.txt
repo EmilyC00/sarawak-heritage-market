@@ -1,0 +1,17 @@
+15 December 2026 — isolated test database, second run after correcting the PHP session directory
+F1 Pass 5 matches; sorting correct; 20 items over 3 pages
+F2 Pass Registered, logged in, updated profile, hash present, signed out
+F3 Pass RM 379.80 → RM 189.90 → empty; checkout redirected and cart retained
+F4 Pass Order #1 confirmed; stock 5→4; test SMTP captured receipt
+F5 Pass Price, stock and status audited; receipt retained RM 189.90
+V1 Pass Short password rejected
+V2 Pass Quantity 9999 rejected
+V3 Pass RM 0 rejected; database price unchanged
+S1 Pass HTTP 403
+S2 Pass Foreign order not found
+S3 Pass HTTP 403 for member admin request
+T1 Pass Two simultaneous requests; 1 success; stock 0
+T2 Pass Processing→confirmed rejected; no audit change
+E1 Pass Injected failure; order count 2, stock 6, cart preserved
+E2 Pass Order #4 confirmed; sent_at NULL after SMTP connection failure
+TOTAL 15 / 15

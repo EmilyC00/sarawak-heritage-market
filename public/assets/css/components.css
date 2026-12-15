@@ -1,0 +1,67 @@
+/* Components: buttons, form fields, rows/stacks, alerts, meter, details. */
+/* Buttons and form fields */
+button,.button {
+    display: inline-block;
+    background: #873e29;
+    border: 0;
+    border-radius: 0.35rem;
+    padding: 0.55rem 0.85rem;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+input,select,textarea {
+    border: 1px solid #9b8972;
+    background: white;
+    border-radius: 0.3rem;
+    padding: 0.4rem;
+    font: inherit;
+    max-width: 100%;
+}
+
+label {
+    display: grid;
+    gap: 0.2rem;
+}
+
+label:has(input[type=checkbox]) {
+    display: flex;
+}
+
+.row {
+    align-items: end;
+    margin-block: 0.7rem;
+}
+
+.stack {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 520px;
+    margin-block: 1rem;
+}
+
+.alert {
+    background: #fbe2d5;
+    border-left: 4px solid #873e29;
+    padding: 0.75rem;
+}
+
+#pages {
+    margin-block: 1rem;
+}
+
+meter {
+    display: block;
+    width: 100%;
+}
+
+details {
+    margin-block: 0.5rem;
+}

@@ -25,6 +25,16 @@ document.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-password-toggle]').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const input = toggle.parentElement.querySelector('input');
+      const showing = input.type === 'password';
+      input.type = showing ? 'text' : 'password';
+      const label = input.name === 'confirm' ? 'confirm password' : 'password';
+      toggle.setAttribute('aria-label', (showing ? 'Hide ' : 'Show ') + label);
+      toggle.setAttribute('aria-pressed', String(showing));
+    });
+  });
   document.querySelectorAll('[data-product-form] input[type=file]').forEach(input => {
     input.addEventListener('change', () => {
       const file=input.files[0];
