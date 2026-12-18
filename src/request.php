@@ -11,6 +11,7 @@ $actionFiles = [
     'logout'   => 'auth',
     'register' => 'account',
     'profile'  => 'account',
+    'profile_avatar' => 'account',
     'cart'     => 'cart',
     'pay'      => 'checkout',
     'category' => 'admin_category',

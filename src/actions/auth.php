@@ -17,4 +17,4 @@ if ($action === 'login') {
 // logout
 $_SESSION = [];
 session_regenerate_id(true);
-go('shop');
+go('home');

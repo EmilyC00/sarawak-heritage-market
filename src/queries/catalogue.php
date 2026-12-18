@@ -45,7 +45,7 @@ function catalogue(): array {
 
     foreach ($items as &$item) {
         $item['image_path']=productImage($item);
-        $item['scene_image']=sceneImage($item['image_path']);
+        $item['scene_image']=null;
     }
 
 

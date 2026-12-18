@@ -37,5 +37,5 @@
 
     $db->commit();
 
-    go('admin');
+    go('admin&section=transactions');
 ?>

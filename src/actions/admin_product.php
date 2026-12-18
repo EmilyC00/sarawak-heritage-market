@@ -34,4 +34,4 @@ if ($id) {
 }
 $db->commit();
 unset($newImage);
-go('admin');
+go('admin&section=products');

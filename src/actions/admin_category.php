@@ -19,5 +19,5 @@ declare(strict_types=1);
     }
 
 
-    go('admin');
+    go('admin&section=categories');
 ?>

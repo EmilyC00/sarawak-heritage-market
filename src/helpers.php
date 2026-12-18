@@ -10,6 +10,12 @@ function marketIcon(string $name): string {
         'arrow' => 'M4 12h15m-6-6 6 6-6 6',
         'bag' => 'M4 8h16l1 13H3L4 8Zm4 1V7a4 4 0 0 1 8 0v2',
         'user' => 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 8 0 0 1 16 0',
+        'edit' => 'M4 20h4l11-11-4-4L4 16v4Zm9-13 4 4',
+        'camera' => 'M3 7h4l2-3h6l2 3h4v13H3V7Zm9 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+        'logout' => 'M10 4H4v16h6M14 8l4 4-4 4m4-4H8',
+        'mail' => 'M3 5h18v14H3V5Zm0 1 9 7 9-7',
+        'phone' => 'M6 3 4 5c0 7 8 15 15 15l2-2-4-4-3 2c-2-1-5-4-6-6l2-3-4-4Z',
+        'location' => 'M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Zm0-15a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
         'gift' => 'M3 9h18v4H3zM5 13v8h14v-8M12 9v12m0-12C4 10 5 2 8 4c2 0 4 5 4 5Zm0 0s2-5 4-5c4-1 4 6-4 5Z',
     ];
     return '<svg class="market-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'.$paths[$name].'"/></svg>';
@@ -91,10 +97,4 @@ function audit(string $action, int $subject, mixed $before, mixed $after): void 
         $subject,
         json_encode($before,JSON_THROW_ON_ERROR),
         json_encode($after,JSON_THROW_ON_ERROR)]);
-}
-
-function sceneImage(string $image): ?string {
-    if (!preg_match('~^images/(product-[a-z0-9-]+?)(?:-flat)?\.png$~D', $image, $match)) return null;
-    $scene = 'images/'.$match[1].'-scene.png';
-    return is_file(PUBLIC_PATH.'/'.$scene) ? $scene : null;
 }

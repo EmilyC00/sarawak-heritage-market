@@ -3,7 +3,29 @@
 
     // Actions: register, profile. Included from src/request.php; $action is already set.
 
-    if ($action === 'profile' && !$user) { go('login'); }
+    if (in_array($action, ['profile', 'profile_avatar'], true) && !$user) { go('login'); }
+
+    function saveProfileAvatar(array $upload): string {
+        if ($upload['error'] !== UPLOAD_ERR_OK || $upload['size'] > 2097152 || !is_uploaded_file($upload['tmp_name'])) {
+            throw new DomainException('Choose an image up to 2 MB.');
+        }
+        $format = (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']);
+        $suffix = ['image/jpeg'=>'jpg', 'image/png'=>'png', 'image/webp'=>'webp'][$format] ?? null;
+        if (!$suffix || !getimagesize($upload['tmp_name'])) { throw new DomainException('Use a JPG, PNG or WebP image.'); }
+        $avatar = 'images/avatar-'.bin2hex(random_bytes(16)).'.'.$suffix;
+        if (!move_uploaded_file($upload['tmp_name'], PUBLIC_PATH.'/'.$avatar)) { throw new RuntimeException('Avatar upload failed'); }
+        return $avatar;
+    }
+
+    if ($action === 'profile_avatar') {
+        $upload = $_FILES['avatar'] ?? null;
+        if (!$upload) { throw new DomainException('Choose a profile photo.'); }
+        $avatar = saveProfileAvatar($upload);
+        $newImage = PUBLIC_PATH.'/'.$avatar;
+        run('UPDATE accounts SET avatar_path=? WHERE id=?', [$avatar, $user['id']]);
+        unset($newImage);
+        go('profile');
+    }
 
     $name = post('name');
     $email = strtolower(post('email'));
@@ -48,8 +70,14 @@
         go('login');
     }
 
-    run('UPDATE accounts SET name=?,email=?,phone=?,address=?,postcode=?,city=?,state=?
-        WHERE id=?',[...$values,$user['id']]);
+    $avatar = $user['avatar_path'] ?? '';
+    $upload = $_FILES['avatar'] ?? null;
+    if ($upload && $upload['error'] !== UPLOAD_ERR_NO_FILE) {
+        $avatar = saveProfileAvatar($upload);
+        $newImage = PUBLIC_PATH.'/'.$avatar;
+    }
+    run('UPDATE accounts SET name=?,email=?,phone=?,address=?,postcode=?,city=?,state=?,avatar_path=? WHERE id=?', [...$values,$avatar,$user['id']]);
+    unset($newImage);
 
     go('profile');
 ?>

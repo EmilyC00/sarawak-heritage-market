@@ -1,18 +1,4 @@
 document.addEventListener('click', event => {
-  const move = event.target.closest('[data-gallery-move]');
-  if (move) {
-    const gallery=move.closest('[data-gallery]');
-    const images=JSON.parse(gallery.dataset.images);
-    const index=((Number(gallery.dataset.index || 0)+Number(move.dataset.galleryMove))%images.length+images.length)%images.length;
-    gallery.dataset.index=String(index);
-    const imageButton=gallery.querySelector('[data-zoom]');
-    imageButton.dataset.zoom=images[index];
-    imageButton.dataset.alt=gallery.dataset.name+' — image '+(index+1);
-    imageButton.querySelector('img').src=images[index];
-    imageButton.querySelector('img').alt=imageButton.dataset.alt;
-    gallery.querySelector('.gallery-counter').textContent=(index+1)+' / '+images.length;
-    return;
-  }
   const trigger = event.target.closest('[data-zoom]');
   const dialog = document.querySelector('#image-viewer');
   if (trigger && dialog) {
