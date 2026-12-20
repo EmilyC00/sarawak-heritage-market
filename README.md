@@ -2,6 +2,8 @@
 
 Sarawak Heritage Market is a simulated online shop for Sarawak handicrafts. It was developed for the TMT3693 / TMN3223 Web Application Development final assessment. Prices are shown in Malaysian Ringgit (RM), and payments are simulated.
 
+**Online demonstration:** [Open Sarawak Heritage Market](https://sarawak-heritage-market.rf.gd/sarawak-heritage-market/public/). The site has been deployed on InfinityFree. The online database is separate from the local WampServer database. Availability and the complete checkout workflow should be rechecked before assessment.
+
 ## Features
 
 - Browse Pua Kumbu Textiles, Beadwork, Rattan Crafts and Wood Carvings.
@@ -86,6 +88,10 @@ A newly imported database does **not** automatically create these accounts. To c
 
 4. Sign in with the administrator account. Select **Admin** in the navigation to open the dashboard.
 
+### Online demo accounts
+
+The project owner has created separate online Member and Administrator demo accounts. Their email addresses are `member.demo@example.com` and `admin.demo@example.com`. Share their passwords privately with the assessment team; do not add online passwords, hosting credentials, or database credentials to this repository. Confirm both accounts can sign in and that the administrator can open the dashboard. These online accounts are separate from the local accounts above.
+
 For registration testing, use a new email. A second member account can help demonstrate two simultaneous shoppers. Addresses ending in `.test` are examples and cannot receive real emails.
 
 ## Try the main functions
@@ -103,6 +109,8 @@ Successful simulated payment reduces stock. A failed simulated payment creates a
 Receipt delivery is attempted after a successful order is committed. The local test transport supports a test SMTP service on `localhost`. The example settings are in `config.example.php`; local mail overrides can also be placed in `mail.local.php`. The existing `tests/test-smtp.js` is a temporary local SMTP test sink used by the test suite. It does not send real email and clears when stopped.
 
 Real email delivery requires a suitable mail transport and separate verification. The sample `.test` accounts cannot receive real mail. Mail delivery failure is recorded separately and does not undo a completed order.
+
+**Online status:** Receipt email delivery on InfinityFree has not yet been configured and verified. A receipt displayed on the website does not prove an email was delivered. The current SMTP implementation in `mail.php` accepts only localhost for its test transport; a suitable external mail integration and an actual delivery test are needed for the hosted site. Until then, do not report online email delivery as passed.
 
 ## Business rules
 
@@ -122,6 +130,10 @@ Two additional lecturer-assigned rules are **pending** until their wording is pr
 
 The recorded results describe the version tested on those dates. Recheck affected functions after later changes and record actual results. In particular, repeat the complete checkout and email tests in the environment used for assessment.
 
+### Optional demo data
+
+`database/demo_seed.sql` creates synthetic members, orders, order items, payments and unsent notification records for dashboard demonstrations. Its synthetic member accounts cannot be used to sign in. It does not send emails, create audit logs, change product stock or overwrite existing accounts. Demo sales are included in dashboard totals and must be identified as simulated data, not as test evidence. Back up the database first and use a dedicated demonstration database; read the script before importing it. Its reserved demo-account check prevents a repeat import when those accounts already exist.
+
 ## How a product search works
 
 1. The visitor enters a search or filter in `views/pages/shop.php`.
@@ -140,6 +152,10 @@ The recorded results describe the version tested on those dates. Recheck affecte
 
 ## Deployment and GitHub
 
-This copy is configured for local development. Public deployment has not been configured or verified. For deployment, point the web server document root to `public/`, use HTTPS, configure a database and suitable mail transport, and test the deployed application.
+The public demonstration is hosted on InfinityFree at the link above. Website browsing and filters have been reported working; recheck the deployed version, accounts, checkout, admin functions and responsive layouts before assessment. Real email delivery is still pending. The assessment requires the system to remain accessible until at least 31 January 2027.
+
+The InfinityFree installation uses `htdocs/sarawak-heritage-market/public/` as the public entry path, with the rest of the application under `htdocs/sarawak-heritage-market/`. Because application files are within `htdocs`, restrict direct access to `src`, `views` and configuration files using server rules, and verify those rules after deployment. Prefer keeping application and configuration files outside the public web root when the hosting environment supports it. The online database hostname and credentials must be configured separately from WampServer; do not publish them.
+
+Changes pushed to GitHub do not automatically update this InfinityFree installation. Upload changed files to their corresponding paths on the host and verify the website after deployment. Back up the database before importing SQL or making schema changes.
 
 Commit project code, database setup scripts and required images. `config.local.php`, `mail.local.php` and uploaded avatar images are ignored by Git. Keep real database passwords and mail credentials out of the repository. The demo credentials above are only for the local assessment accounts.
