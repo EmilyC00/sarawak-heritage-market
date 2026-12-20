@@ -23,6 +23,7 @@ try {
     require SRC_PATH.'/database.php';
     $user = isset($_SESSION['uid']) ? run('SELECT * FROM accounts WHERE id=?',[$_SESSION['uid']])->fetch() : false;
     $admin = $user && $user['role'] === 'admin';
+    if ($admin && in_array($page,['shop','cart','checkout','orders','receipt'],true) && $_SERVER['REQUEST_METHOD'] === 'GET') { go('admin'); }
     if (in_array($page,['profile','orders','receipt','checkout','admin'],true) && !$user) {
         $_SESSION['after_login'] = $page === 'checkout' ? 'checkout' : 'shop';
         go('login');
@@ -36,6 +37,7 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!hash_equals($_SESSION['csrf'],post('csrf'))) { http_response_code(403); exit('Refresh the page and try again.'); }
         $action = post('action');
+        if ($admin && in_array($action,['cart','pay'],true)) { http_response_code(403); exit('Access denied.'); }
         if (in_array($action,['category','product','status'],true) && !$admin) { http_response_code(403); exit('Access denied.'); }
         try {
             if (isset($actionFiles[$action])) {

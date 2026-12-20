@@ -679,3 +679,39 @@ h1, h2, h3, .craft-tiles span, .brand-wordmark, footer strong {
         font-size: 1.1rem;
     }
 }
+
+/* Give the whole craft section a soft brown background. */
+.craft-shelf {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: clamp(2.5rem, 5vw, 4rem) max(1.5rem, calc((100vw - 76rem) / 2));
+    box-sizing: border-box;
+    background: #ede0cf;
+}
+
+/* Center the heading and craft cards within the section. */
+.craft-shelf h2 {
+    text-align: center;
+}
+
+.craft-tiles {
+    max-width: 68rem;
+    margin-inline: auto;
+}
+
+/* Give each craft name a light card background. */
+.craft-tiles a {
+    display: flex;
+    flex-direction: column;
+}
+
+.craft-tiles img {
+    flex-shrink: 0;
+}
+
+.craft-tiles span {
+    flex: 1;
+    margin: 0;
+    padding: 1rem .85rem;
+    background: #fffaf5;
+}

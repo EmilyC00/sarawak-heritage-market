@@ -3,7 +3,7 @@ $p=run('SELECT p.*,c.name AS category FROM products p JOIN categories c ON c.id=
 if ($p) {
     $mainImage=productImage($p);
     ?>
-    <a class="back-link" href="?page=shop#collection">Back to collection</a>
+    <a class="back-link" href="<?= $admin ? '?page=home' : '?page=shop#collection' ?>">Back to collection</a>
     <section class="product-detail">
       <div class="gallery">
         <div class="gallery-stage">
@@ -16,7 +16,7 @@ if ($p) {
         <?php if (isset($notes[$p['name']])): ?><p class="styling-note"><?= e($notes[$p['name']]) ?></p><?php endif ?>
         <?php if (!empty($p['specifications'])): ?><h2>Product details</h2><ul class="spec-list"><?php foreach(explode(' · ',$p['specifications']) as $spec): ?><li><?= e($spec) ?></li><?php endforeach ?></ul><?php endif ?>
         <p><?= (int)$p['stock'] ?> in stock</p>
-        <?php if($p['stock']>0): ?><form method="post" action="?page=cart"><?= token() ?><input type="hidden" name="action" value="cart"><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><input type="hidden" name="qty" value="1"><button><?= marketIcon('bag') ?> Add to cart</button></form><?php else: ?><p>Currently out of stock.</p><?php endif ?>
+        <?php if (!$admin && $p['stock']>0): ?><form method="post" action="?page=cart"><?= token() ?><input type="hidden" name="action" value="cart"><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><input type="hidden" name="qty" value="1"><button><?= marketIcon('bag') ?> Add to cart</button></form><?php elseif (!$p['stock']): ?><p>Currently out of stock.</p><?php endif ?>
       </div>
     </section>
     <?php
@@ -24,7 +24,7 @@ if ($p) {
     ?>
     <?php if ($recommendations): ?>
     <section class="recommendations" aria-labelledby="recommendations-title">
-      <div class="featured-heading"><div><h2 id="recommendations-title">You may also like</h2><p>Explore more crafts from our collection.</p></div><a href="?page=shop#collection">View all crafts <?= marketIcon('arrow') ?></a></div>
+      <div class="featured-heading"><div><h2 id="recommendations-title">You may also like</h2><p>Explore more crafts from our collection.</p></div><a href="<?= $admin ? '?page=admin&section=products' : '?page=shop#collection' ?>"><?= $admin ? 'Manage products' : 'View all crafts' ?> <?= marketIcon('arrow') ?></a></div>
       <div id="cards" class="grid"><?php foreach ($recommendations as $recommendation) { card($recommendation); } ?></div>
     </section>
     <?php endif ?>

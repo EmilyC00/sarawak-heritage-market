@@ -10,7 +10,7 @@ $craftImages = [
     <div class="cover-copy">
         <h1>Crafts of<br><em>Sarawak</em></h1>
         <p>Woven textiles, beadwork, rattan and carved wood.</p>
-        <a class="button" href="?page=shop#collection">Shop crafts <?= marketIcon('arrow') ?></a>
+        <a class="button" href="<?= $admin ? '?page=admin&section=products' : '?page=shop#collection' ?>"><?= $admin ? 'Manage products' : 'Shop crafts' ?> <?= marketIcon('arrow') ?></a>
     </div>
     <div class="cover-reel" aria-label="Crafts in everyday settings">
         <img src="images/market-signature.jpg" alt="Textiles and craft objects arranged on a table" fetchpriority="high">
@@ -26,7 +26,7 @@ $craftImages = [
     <h2 id="craft-title">Shop by craft</h2>
     <div class="craft-tiles">
     <?php foreach ($categories as $category): ?>
-        <a data-collection-link href="?page=shop&amp;category=<?= (int)$category['id'] ?>#collection">
+        <a data-collection-link href="<?= $admin ? '?page=admin&amp;section=products' : '?page=shop&amp;category='.(int)$category['id'].'#collection' ?>">
             <img loading="lazy" alt="" src="images/<?= e($craftImages[$category['name']] ?? 'heritage-hero.png') ?>">
             <span><?= e($category['name']) ?> <?= marketIcon('arrow') ?></span>
         </a>

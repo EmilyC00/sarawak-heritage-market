@@ -7,6 +7,6 @@
             <li><strong>Our emblem.</strong> A hornbill and a shopping bag share one golden outline. Look inside the wing for the woven pattern.</li>
             <li><strong>Our shelves.</strong> Textiles for the table, beadwork to wear, baskets to carry and woodwork to keep.</li>
         </ul>
-        <a href="?page=shop#collection">Browse the four crafts <?= marketIcon('arrow') ?></a>
+        <a href="<?= $admin ? '?page=admin&section=products' : '?page=shop#collection' ?>"><?= $admin ? 'Manage products' : 'Browse the four crafts' ?> <?= marketIcon('arrow') ?></a>
     </div>
 </section>

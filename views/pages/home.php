@@ -7,7 +7,7 @@ $featured = run("SELECT p.*, c.name AS category FROM products p JOIN categories 
 ?>
 <?php require VIEW_PATH.'/partials/market-cover.php'; ?>
 <section class="featured-section" aria-labelledby="featured-title">
-    <div class="featured-heading"><div><h2 id="featured-title">Featured favourites</h2><p>Discover a selection from our collection.</p></div><a href="?page=shop#collection">View all crafts <?= marketIcon('arrow') ?></a></div>
+    <div class="featured-heading"><div><h2 id="featured-title">Featured favourites</h2><p>Discover a selection from our collection.</p></div><a href="<?= $admin ? '?page=admin&section=products' : '?page=shop#collection' ?>"><?= $admin ? 'Manage products' : 'View all crafts' ?> <?= marketIcon('arrow') ?></a></div>
     <div id="cards" class="grid"><?php foreach ($featured as $p) { card($p); } ?></div>
 </section>
 <section class="home-story"><div><h2>Crafted with a sense of place</h2><p>Discover the patterns, materials and craft traditions behind our collection.</p><a href="?page=story">Discover our story <?= marketIcon('arrow') ?></a></div><img src="images/market-flatlay.jpg" alt="A selection of Sarawak crafts"></section>

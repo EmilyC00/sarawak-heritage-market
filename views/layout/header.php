@@ -16,7 +16,7 @@
         <link rel="stylesheet" href="assets/css/header-brand.css">
         <link rel="stylesheet" href="assets/css/auth.css">
         <link rel="stylesheet" href="assets/css/enhancements.css?v=2">
-        <link rel="stylesheet" href="assets/css/market.css?v=17">
+        <link rel="stylesheet" href="assets/css/market.css?v=22">
 
         <script src="assets/js/gallery.js?v=4" defer></script>
 
@@ -34,16 +34,17 @@
                 </span></a>
 
             <nav>
-                <?php if (!$admin): ?><a href="?page=shop#collection">Shop</a>
-                <a href="?page=story">Our Story</a>
-                <a href="?page=cart" aria-label="Cart, <?= array_sum($_SESSION['cart']) ?> items"><?= marketIcon('bag') ?> Cart (<?= array_sum($_SESSION['cart']) ?>)</a><?php endif ?>
+                <?php if (!$admin): ?>
+                    <a href="?page=shop#collection">Shop</a>
+                    <a href="?page=cart" aria-label="Cart, <?= array_sum($_SESSION['cart']) ?> items"><?= marketIcon('bag') ?> Cart (<?= array_sum($_SESSION['cart']) ?>)</a>
+                    <?php if ($user): ?><a href="?page=orders">Orders</a><?php endif ?>
+                    <a href="?page=story">Our Story</a>
+                <?php else: ?>
+                    <a href="?page=admin">Dashboard</a>
+                <?php endif ?>
 
                 <?php if ($user): ?>
                     <a href="?page=profile">Profile</a>
-                    <?php if (!$admin): ?><a href="?page=orders">Orders</a><?php endif ?>
-                <?php if ($admin): ?>
-                    <a href="?page=admin">Admin</a>
-                <?php endif ?>
                 <form method="post"><?= token() ?><button class="sign-out-button" name="action" value="logout"><?= marketIcon('logout') ?> Sign out</button></form>
                 <?php else: ?><a href="?page=login"><?= marketIcon('user') ?> Sign in</a><?php endif ?>
 

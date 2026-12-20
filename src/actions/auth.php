@@ -9,7 +9,7 @@ if ($action === 'login') {
     }
     session_regenerate_id(true);
     $_SESSION['uid'] = $found['id'];
-    $next = $_SESSION['after_login'] ?? 'shop';
+    $next = $found['role'] === 'admin' ? 'admin' : ($_SESSION['after_login'] ?? 'shop');
     unset($_SESSION['after_login']);
     go($next);
 }

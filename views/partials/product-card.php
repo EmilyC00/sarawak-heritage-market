@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 // Function to draw ONE product card
 function card(array $p): void {
+    global $admin;
     $image = productImage($p);
 
     ?>
@@ -35,7 +36,7 @@ function card(array $p): void {
 
         <p><?= (int)$p['stock'] ?> in stock</p>
 
-        <?php if ($p['stock']>0): ?>
+        <?php if (!$admin && $p['stock']>0): ?>
             <form method="post" action="?page=cart">
                 <?= token() ?>
                 <input type="hidden" name="action" value="cart">
