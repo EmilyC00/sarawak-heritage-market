@@ -21,18 +21,22 @@ foreach ($_SESSION['cart'] as $id => $qty) {
     <?php if ($items): ?>
         <div class="cart-table-wrap">
             <table class="cart-table">
-                <thead><tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr></thead>
+                <thead><tr><th>Product</th><th>Unit price</th><th class="quantity-heading">Quantity</th><th>Subtotal</th><th>Action</th></tr></thead>
                 <tbody>
                 <?php foreach ($items as $item): $formId = 'cart-item-'.(int)$item['id']; ?>
                     <tr>
                         <td data-label="Product"><div class="cart-product"><img src="<?= e(productImage($item)) ?>" alt="<?= e($item['name']) ?>"><strong><?= e($item['name']) ?></strong></div></td>
                         <td data-label="Unit price"><?= money($item['price']) ?></td>
-                        <td data-label="Quantity">
-                            <form id="<?= $formId ?>" method="post" action="?page=cart"><?= token() ?><input type="hidden" name="action" value="cart"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"></form>
-                            <input form="<?= $formId ?>" aria-label="Quantity for <?= e($item['name']) ?>" name="qty" type="number" min="1" max="<?= max(1,(int)$item['stock']) ?>" value="<?= $item['quantity'] ?>">
+                        <td class="quantity-cell" data-label="Quantity">
+                            <form id="<?= $formId ?>" method="post" action="?page=cart"><?= token() ?><input type="hidden" name="action" value="cart"><input type="hidden" name="id" value="<?= (int)$item['id'] ?>"><input type="hidden" name="cart_operation" value="update"></form>
+                            <div class="quantity-control" role="group" aria-label="Quantity for <?= e($item['name']) ?>">
+                                <button type="button" class="quantity-step" data-cart-step="-1" data-quantity-target="<?= $formId ?>-qty" aria-label="Decrease quantity for <?= e($item['name']) ?>" <?= $item['quantity'] <= 1 ? 'disabled' : '' ?>>−</button>
+                                <input id="<?= $formId ?>-qty" form="<?= $formId ?>" aria-label="Quantity for <?= e($item['name']) ?>" name="qty" type="number" min="1" max="<?= max(1,(int)$item['stock']) ?>" value="<?= $item['quantity'] ?>">
+                                <button type="button" class="quantity-step" data-cart-step="1" data-quantity-target="<?= $formId ?>-qty" aria-label="Increase quantity for <?= e($item['name']) ?>" <?= $item['stock'] < 1 || $item['quantity'] >= $item['stock'] ? 'disabled' : '' ?>>+</button>
+                            </div>
                         </td>
                         <td data-label="Subtotal"><?= money($item['subtotal']/100) ?></td>
-                        <td data-label="Action"><div class="cart-actions"><button form="<?= $formId ?>" name="cart_operation" value="update">Update</button><button form="<?= $formId ?>" name="qty" value="0" formnovalidate class="remove-item">Remove</button></div></td>
+                        <td data-label="Action"><div class="cart-actions"><button form="<?= $formId ?>">Update</button><button form="<?= $formId ?>" name="qty" value="0" formnovalidate class="remove-item">Remove</button></div></td>
                     </tr>
                 <?php endforeach ?>
                 </tbody>

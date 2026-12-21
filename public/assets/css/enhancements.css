@@ -30,7 +30,17 @@
 .cart-table th { color: #765b43; font-size: .85rem; }
 .cart-product { display: flex; align-items: center; gap: 1rem; min-width: 200px; }
 .cart-product img { width: 90px; height: 75px; object-fit: contain; background: #f2e8da; }
-.cart-table input[type=number] { width: 75px; }
+.cart-table input[type=number] { width: 75px; appearance: textfield; -moz-appearance: textfield; }
+.cart-table input[type=number]::-webkit-inner-spin-button,
+.cart-table input[type=number]::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.quantity-control { display: inline-flex; align-items: center; gap: .35rem; }
+.cart-table .quantity-heading,
+.cart-table .quantity-cell { text-align: center; }
+.cart-table .quantity-control { justify-content: center; }
+.cart-table .quantity-control input[type=number] { width: 3.25rem; min-width: 3.25rem; padding: .45rem .2rem; text-align: center; }
+.quantity-step { display: inline-grid; width: 2.25rem; min-width: 2.25rem; height: 2.25rem; padding: 0; place-items: center; border: 1px solid #d7c3ad; border-radius: .4rem; color: #805433; background: #fffaf3; font-size: 1.2rem; line-height: 1; }
+.quantity-step:hover:not(:disabled) { background: #f4eadb; }
+.quantity-step:disabled { opacity: .45; cursor: not-allowed; }
 .cart-actions { display: flex; gap: .5rem; }
 .cart-actions button { padding: .45rem .7rem; }
 .cart-actions .remove-item { color: #805433; background: transparent; border: 1px solid #d7c3ad; }
@@ -68,6 +78,8 @@
     .cart-table, .cart-table tbody, .cart-table tr, .cart-table td { display: block; }
     .cart-table tr { padding: .75rem; border-bottom: 1px solid #e6d8c5; }
     .cart-table td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .45rem; border: 0; }
+    .cart-table td.quantity-cell { flex-direction: column; justify-content: center; align-items: center; }
+    .cart-table td.quantity-cell::before { text-align: center; }
     .cart-table td::before { content: attr(data-label); color: #765b43; font-size: .85rem; }
     .cart-table td:first-child::before { content: none; }
     .cart-product { min-width: 0; }
