@@ -53,7 +53,7 @@ $catalogue=catalogue(); ?>
 
         <!-- Apply button -->
         <button>Apply filters</button>
-
+        <a href="?page=shop" class="btn-clear">Clear filters</a>
     </form>
 
     <!-- Empty message line, display search result message -->
