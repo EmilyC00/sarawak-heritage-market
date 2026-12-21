@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="assets/css/header-brand.css">
         <link rel="stylesheet" href="assets/css/auth.css?v=5">
         <link rel="stylesheet" href="assets/css/enhancements.css?v=5">
-        <link rel="stylesheet" href="assets/css/market.css?v=22">
+        <link rel="stylesheet" href="assets/css/market.css?v=26">
         <script src="assets/js/gallery.js?v=5" defer></script>
         <script src="assets/js/cart.js?v=1" defer></script>
     </head>

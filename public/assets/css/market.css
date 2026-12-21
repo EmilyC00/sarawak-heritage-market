@@ -46,6 +46,9 @@
 .craft-shelf, .market-story {
     margin-block: clamp(3rem, 6vw, 6rem);
 }
+.craft-shelf {
+    margin-top: clamp(1.25rem, 2.5vw, 2.25rem);
+}
 .craft-shelf h2 {
     font: normal clamp(2rem, 3vw, 3rem) Georgia, serif;
 }
@@ -682,11 +685,12 @@ h1, h2, h3, .craft-tiles span, .brand-wordmark, footer strong {
 
 /* Give the whole craft section a soft brown background. */
 .craft-shelf {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-    padding: clamp(2.5rem, 5vw, 4rem) max(1.5rem, calc((100vw - 76rem) / 2));
+    width: min(100%, 76rem);
+    margin: clamp(1.25rem, 2.5vw, 2.25rem) auto clamp(3rem, 6vw, 6rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
     box-sizing: border-box;
-    background: #ede0cf;
+    border-radius: .75rem;
+    background: #eee2d1;
 }
 
 /* Center the heading and craft cards within the section. */
