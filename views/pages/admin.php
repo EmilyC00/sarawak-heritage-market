@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-
 if (empty($admin)) { http_response_code(403); exit('Access denied.'); }
 
 function productForm(array $product, array $categories): void { ?>
@@ -50,6 +49,7 @@ $stock=run('SELECT name,stock FROM products WHERE stock<=3 AND is_available=1 OR
 ?>
 <section class="admin-page"><div class="admin-heading"><p class="eyebrow">STORE MANAGEMENT</p><h1>Admin dashboard</h1><p>Manage your collection and view store activity.</p></div>
 <nav class="admin-nav" aria-label="Admin sections"><?php foreach ($sections as $key=>$label): ?><a href="?page=admin&amp;section=<?= e($key) ?>" <?= $section===$key ? 'aria-current="page"' : '' ?>><?= e($label) ?></a><?php endforeach ?></nav>
+
 <?php if ($section==='overview'): ?><section class="admin-panel" id="overview"><h2>Overview</h2>
 <form class="row">
     <input type="hidden" name="page" value="admin">
@@ -70,25 +70,57 @@ $stock=run('SELECT name,stock FROM products WHERE stock<=3 AND is_available=1 OR
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 <script src="assets/js/dashboard.js" defer></script>
 </section><section class="admin-panel"><h2>Low stock</h2>
-<?php foreach ($stock as $p): ?><p><?= e($p['name']) ?> · <?= $p['stock'] ?></p><?php endforeach ?>
+<?php foreach ($stock as $p): ?><p><?= e($p['name']) ?> · <span class="badge badge-low">Only <?= (int)$p['stock'] ?> left</span></p><?php endforeach ?>
 </section><?php endif ?>
-<?php if ($section==='members'): ?><section class="admin-panel" id="members"><h2>Members</h2><form class="row"><input type="hidden" name="page" value="admin"><input type="hidden" name="section" value="members"><label>Member name or email <input name="member" value="<?= e($name) ?>"></label><button>Filter</button></form>
-<?php foreach (run("SELECT name,email FROM accounts WHERE role='member' AND (LOCATE(?,name)>0 OR LOCATE(?,email)>0 OR ?='') ORDER BY name LIMIT 50",[$name,$name,$name])->fetchAll() as $member): ?>
-    <p><?= e($member['name']) ?> · <?= e($member['email']) ?></p>
-<?php endforeach ?>
+
+<?php if ($section==='members'): ?><section class="admin-panel" id="members"><h2>Members</h2>
+<form class="row"><input type="hidden" name="page" value="admin"><input type="hidden" name="section" value="members"><label>Member name or email <input name="member" value="<?= e($name) ?>"></label><button>Filter</button></form>
+<div class="cart-table-wrap">
+    <table class="cart-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Orders</th></tr></thead>
+        <tbody>
+        <?php foreach (run("SELECT a.name, a.email, COUNT(o.id) AS order_count FROM accounts a LEFT JOIN orders o ON o.account_id=a.id WHERE a.role='member' AND (LOCATE(?,a.name)>0 OR LOCATE(?,a.email)>0 OR ?='') GROUP BY a.id, a.name, a.email ORDER BY a.name LIMIT 50",[$name,$name,$name])->fetchAll() as $member): ?>
+            <tr>
+                <td data-label="Name"><?= e($member['name']) ?></td>
+                <td data-label="Email"><?= e($member['email']) ?></td>
+                <td data-label="Orders"><?= (int)$member['order_count'] ?></td>
+            </tr>
+        <?php endforeach ?>
+        </tbody>
+    </table>
+</div>
 </section><?php endif ?>
+
 <?php if ($section==='transactions'): ?><section class="admin-panel" id="transactions"><h2>Transactions and order status</h2>
-<?php foreach (run('SELECT DISTINCT o.id,o.status,o.total,pm.result FROM payments pm JOIN orders o ON pm.order_id=o.id JOIN order_items i ON o.id=i.order_id JOIN products p ON i.product_id=p.id'.$where.' ORDER BY o.id DESC LIMIT 50',$args)->fetchAll() as $o): ?>
-    <form method="post" class="row"><?= token() ?><input type="hidden" name="id" value="<?= $o['id'] ?>">
-        <span>#<?= $o['id'] ?> · <?= e($o['status']) ?> · <?= money($o['total']) ?> · <?= e($o['result']) ?></span>
-        <?php if (isset($transitions[$o['status']])): ?>
-            <label>New status <select name="status">
-            <?php foreach ($transitions[$o['status']] as $next): ?><option><?= e($next) ?></option><?php endforeach ?>
-            </select></label><button name="action" value="status">Update status</button>
-        <?php endif ?>
-    </form>
-<?php endforeach ?>
+<div class="cart-table-wrap">
+    <table class="cart-table">
+        <thead><tr><th>Order</th><th>Status</th><th>Total</th><th>Payment</th><th>Action</th></tr></thead>
+        <tbody>
+        <?php foreach (run('SELECT DISTINCT o.id,o.status,o.total,pm.result FROM payments pm JOIN orders o ON pm.order_id=o.id JOIN order_items i ON o.id=i.order_id JOIN products p ON i.product_id=p.id'.$where.' ORDER BY o.id DESC LIMIT 50',$args)->fetchAll() as $o): ?>
+            <tr>
+                <td data-label="Order">#<?= (int)$o['id'] ?></td>
+                <td data-label="Status"><span class="order-status"><?= e(ucwords(str_replace('_', ' ', $o['status']))) ?></span></td>
+                <td data-label="Total"><?= money($o['total']) ?></td>
+                <td data-label="Payment"><?= e($o['result']) ?></td>
+                <td data-label="Action">
+                    <?php if (isset($transitions[$o['status']])): ?>
+                        <form method="post" class="cart-actions" style="margin:0;"><?= token() ?><input type="hidden" name="id" value="<?= (int)$o['id'] ?>">
+                            <select name="status" aria-label="New status for order #<?= (int)$o['id'] ?>">
+                                <?php foreach ($transitions[$o['status']] as $next): ?><option><?= e($next) ?></option><?php endforeach ?>
+                            </select>
+                            <button name="action" value="status">Update</button>
+                        </form>
+                    <?php else: ?>
+                        <small>No actions</small>
+                    <?php endif ?>
+                </td>
+            </tr>
+        <?php endforeach ?>
+        </tbody>
+    </table>
+</div>
 </section><?php endif ?>
+
 <?php if ($section==='categories'): ?><section class="admin-panel" id="categories"><h2>Categories</h2>
 <?php foreach ([['id'=>0,'name'=>''],...$categories] as $c): ?>
     <form method="post" class="row"><?= token() ?><input type="hidden" name="id" value="<?= $c['id'] ?>">
@@ -96,6 +128,7 @@ $stock=run('SELECT name,stock FROM products WHERE stock<=3 AND is_available=1 OR
     <button name="action" value="category">Save category</button></form>
 <?php endforeach ?>
 </section><?php endif ?>
+
 <?php if ($section==='products'): ?><section class="admin-panel" id="products"><h2>Products</h2>
 <form method="get" class="admin-sort"><input type="hidden" name="page" value="admin"><input type="hidden" name="section" value="products"><label>Sort products <select name="product_sort"><option value="name">Name A–Z</option><option value="price_low" <?= ($_GET['product_sort']??'')==='price_low'?'selected':'' ?>>Price low to high</option><option value="price_high" <?= ($_GET['product_sort']??'')==='price_high'?'selected':'' ?>>Price high to low</option><option value="stock" <?= ($_GET['product_sort']??'')==='stock'?'selected':'' ?>>Lowest stock first</option></select></label><button>Sort</button></form>
 <details><summary>Add a product</summary><?php productForm([],$categories); ?></details>
@@ -105,9 +138,22 @@ $stock=run('SELECT name,stock FROM products WHERE stock<=3 AND is_available=1 OR
     <?php productForm($p,$categories); ?></details>
 <?php endforeach ?>
 </section><?php endif ?>
-<?php if ($section==='audit'): ?><section class="admin-panel" id="audit"><h2>Audit log</h2>
-<?php foreach (run('SELECT a.*, u.name FROM audits a JOIN accounts u ON a.admin_id=u.id ORDER BY a.id DESC LIMIT 50')->fetchAll() as $log): ?>
-    <p><?= e($log['created_at']) ?> · <?= e($log['name']) ?> · <?= e($log['action']) ?> #<?= $log['subject'] ?> · <?= e($log['before_value']) ?> → <?= e($log['after_value']) ?></p>
-<?php endforeach ?>
 
+<?php if ($section==='audit'): ?><section class="admin-panel" id="audit"><h2>Audit log</h2>
+<div class="cart-table-wrap">
+    <table class="cart-table">
+        <thead><tr><th>Date</th><th>Admin</th><th>Action</th><th>Subject</th><th>Change</th></tr></thead>
+        <tbody>
+        <?php foreach (run('SELECT a.*, u.name FROM audits a JOIN accounts u ON a.admin_id=u.id ORDER BY a.id DESC LIMIT 50')->fetchAll() as $log): ?>
+            <tr>
+                <td data-label="Date"><?= e($log['created_at']) ?></td>
+                <td data-label="Admin"><?= e($log['name']) ?></td>
+                <td data-label="Action"><?= e($log['action']) ?></td>
+                <td data-label="Subject">#<?= (int)$log['subject'] ?></td>
+                <td data-label="Change"><?= e($log['before_value']) ?> → <?= e($log['after_value']) ?></td>
+            </tr>
+        <?php endforeach ?>
+        </tbody>
+    </table>
+</div>
 </section><?php endif ?></section>

@@ -1,11 +1,15 @@
 <?php declare(strict_types=1);
 $profile = $page==='profile' ? $user : [];
-$editing = $page==='profile' && (($_GET['edit'] ?? '')==='1' || ($_SERVER['REQUEST_METHOD']==='POST' && $error));
+$editing = $page==='profile' && (($_GET['edit'] ?? '')==='1' || ($_SERVER['REQUEST_METHOD']==='POST' && $error && post('action')==='profile'));
 $avatar = (string)($user['avatar_path'] ?? '');
 $hasAvatar = preg_match('~^images/avatar-[a-f0-9]{32}\.(jpg|png|webp)$~D', $avatar) && is_file(PUBLIC_PATH.'/'.$avatar);
 ?>
 <section class="<?= $page==='profile' ? 'profile-page' : 'auth-page account-page' ?>">
     <?php if ($page==='profile'): ?>
+    <?php if (!empty($_SESSION['profile_notice'])): ?>
+        <p class="cart-notice" role="status"><?= e($_SESSION['profile_notice']) ?></p>
+        <?php unset($_SESSION['profile_notice']); ?>
+    <?php endif ?>
     <div class="profile-intro">
         <form method="post" action="?page=profile" enctype="multipart/form-data" class="avatar-form"><?= token() ?><input type="hidden" name="action" value="profile_avatar">
             <label class="profile-avatar" title="Change profile photo"><?php if ($hasAvatar): ?><img src="<?= e($avatar) ?>" alt=""><?php else: ?><span aria-hidden="true"><?= e(mb_strtoupper(mb_substr($user['name'], 0, 1))) ?></span><?php endif ?><span class="avatar-camera"><?= marketIcon('camera') ?></span><span class="visually-hidden">Choose profile photo</span><input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" data-avatar-input required></label>
@@ -38,6 +42,19 @@ $hasAvatar = preg_match('~^images/avatar-[a-f0-9]{32}\.(jpg|png|webp)$~D', $avat
     </form>
     <?php endif ?>
     <?php if ($page==='profile'): ?></div><?php endif ?>
+    <?php if ($page==='profile' && !$editing): ?>
+    <details class="profile-card" <?= ($error && post('action')==='change_password') ? 'open' : '' ?>>
+        <summary style="cursor:pointer; font-weight:600;">Change password</summary>
+        <form method="post" class="stack" data-account-form style="margin-top:1rem;">
+            <?= token() ?>
+            <?php field('current_password', 'Current password', 'password'); ?>
+            <?php field('password', 'New password', 'password'); ?>
+            <small class="password-hint" id="password-rules" aria-live="polite">10–64 characters · uppercase, lowercase, number &amp; symbol</small>
+            <?php field('confirm', 'Confirm new password', 'password'); ?>
+            <button name="action" value="change_password">Update password</button>
+        </form>
+    </details>
+    <?php endif ?>
 </section>
 <script>
 document.querySelectorAll('[data-avatar-input]').forEach(avatarInput => {
