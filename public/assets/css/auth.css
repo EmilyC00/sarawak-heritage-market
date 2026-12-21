@@ -28,25 +28,31 @@
 .password-input {
     position: relative;
     display: block;
+    width: 100%;
 }
 
 .password-input input {
+    display: block;
+    box-sizing: border-box;
     width: 100%;
     padding-right: 2.7rem;
 }
 
-.auth-page .stack button[data-password-toggle] {
+.password-input > button.password-toggle[data-password-toggle] {
     position: absolute;
     top: 50%;
     right: 0.45rem;
     display: inline-grid;
+    box-sizing: border-box;
     width: 2rem;
     min-width: 2rem;
     max-width: 2rem;
     height: 2rem;
     min-height: 2rem;
     max-height: 2rem;
+    margin: 0;
     padding: 0;
+    z-index: 2;
     transform: translateY(-50%);
     place-items: center;
     font-size: 1rem;
@@ -54,18 +60,19 @@
     color: #705b47;
     background: transparent;
     border-radius: 50%;
+    cursor: pointer;
 }
 
-.auth-page .stack button[data-password-toggle]:hover {
+.password-input > button.password-toggle[data-password-toggle]:hover {
     background: #f0e4d0;
 }
 
-.auth-page .stack button[data-password-toggle]:focus-visible {
+.password-input > button.password-toggle[data-password-toggle]:focus-visible {
     outline: 2px solid #873e29;
     outline-offset: 2px;
 }
 
-.auth-page .stack button[data-password-toggle] svg {
+.password-input > button.password-toggle[data-password-toggle] svg {
     display: block;
     width: 1rem;
     min-width: 1rem;
