@@ -9,6 +9,14 @@ $currentIndex = array_search($o['status'], $stepOrder, true);
 <section class="orders-page">
     <p class="eyebrow no-print">ORDER RECEIPT</p>
     <article class="order-card receipt-card">
+        <div class="receipt-brand">
+            <img src="images/brand-logo.jpg" alt="Sarawak Heritage Market" class="receipt-logo">
+            <div>
+                <div class="receipt-brand-name">Sarawak Heritage Market</div>
+                <div class="receipt-brand-sub">Official Order Receipt (Simulated)</div>
+            </div>
+        </div>
+
         <div class="order-header">
             <div>
                 <h1>Order #<?= (int)$o['id'] ?></h1>
