@@ -83,8 +83,9 @@ The following accounts were created in the current local WampServer database. Th
 
 | Role | Email | Password | Use |
 | ----- | ----- | ----- | ----- |
-| Member 1 | `member.demo@example.test` | `MemberDemo1!` | Cart, checkout, profile and orders |
-| Admin | `admin.demo@example.test` | `AdminDemo1!` | Dashboard and store management |
+| Demo Member 1 | `member.demo@example.com` | `HeritageDemoMember_1` | Cart, checkout, profile and orders |
+| Demo Member 2 | `member2.demo@example.test` | `HeritageDemoMember_2` | Cart, checkout, profile and orders |
+| Admin | `admin.demo@example.com` | `HeritageAdmin_1` | Dashboard and store management |
 
 A newly imported database does **not** automatically create these accounts. To create them on another computer:
 
