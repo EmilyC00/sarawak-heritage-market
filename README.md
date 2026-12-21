@@ -77,7 +77,7 @@ If your database was created before profile photos were added and its `accounts`
 
 The optional `database/apply-product-details.php` script updates sample product descriptions and specifications. It backs up those fields and then overwrites them for the named products, so check with the team before running it on a database with edited descriptions.
 
-## Local test accounts
+## Test Accounts
 
 The following accounts were created in the current local WampServer database. They are demo credentials for local assessment use only.
 
