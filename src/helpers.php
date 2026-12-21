@@ -74,11 +74,7 @@ function field(string $key, string $label, string $type='text', mixed $value='')
         'confirm' => 'minlength="10" maxlength="64"',
         default => '',
     };
-
-    if ($type === 'password') {
-        echo '<label>'.e($label).'<span class="password-field"><input required name="'.e($key).'" type="password" value="'.e($value).'" '.$rules.'><button type="button" class="password-toggle" data-password-toggle aria-label="Show '.e(strtolower($label)).'" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>';
-        return;
-    }
+  
     echo '<label>'.e($label).'<input required name="'.e($key).'" type="'.e($type).'" value="'.e($value).'" '.$rules.'></label>';
 }
 
