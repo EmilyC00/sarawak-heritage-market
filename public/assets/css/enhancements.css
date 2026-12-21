@@ -10,7 +10,7 @@
 #cards article:hover, #cards article:focus-within { transform: translateY(-5px); box-shadow: 0 12px 22px #563b291c; }
 
 /* Stock status badges */
-.badge-low, .badge-sold {
+.badge-low, .badge-sold, .badge-out {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 999px;
@@ -18,7 +18,7 @@
     font-weight: 600;
 }
 .badge-low { background: #fbe9e7; color: #b7410e; }
-.badge-sold { background: #eeeeee; color: #616161; }
+.badge-sold, .badge-out { background: #eeeeee; color: #616161; }
 
 /* Cart table and order summary */
 .cart-page { max-width: 1180px; margin: 2rem auto; }
