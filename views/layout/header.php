@@ -11,7 +11,7 @@
         <link rel="stylesheet" href="assets/css/theme.css">
         <link rel="stylesheet" href="assets/css/product.css">
         <link rel="stylesheet" href="assets/css/header-brand.css">
-        <link rel="stylesheet" href="assets/css/auth.css">
+        <link rel="stylesheet" href="assets/css/auth.css?v=2">
         <link rel="stylesheet" href="assets/css/enhancements.css?v=3">
         <link rel="stylesheet" href="assets/css/market.css?v=22">
         <script src="assets/js/gallery.js?v=4" defer></script>
