@@ -22,9 +22,9 @@ The cart is stored in the browser session and remains available when a guest sig
 
 ## Technology
 
-PHP, MySQL, PDO, HTML, CSS and vanilla JavaScript are used for the application. Chart.js 4.4.7 is loaded from a CDN for the dashboard charts. Internet access is needed to load Chart.js.
+The application uses PHP with PDO (`pdo_mysql`), SQL, HTML, CSS and vanilla JavaScript. Chart.js 4.4.7 is loaded from a CDN for the dashboard charts. Internet access is needed to load Chart.js.
 
-This local installation has used Apache/PHP 8.5.13 and MySQL 9.7.4 in WampServer. The recorded automated assessment tests used PHP 8.3.37 and MySQL 9.7.4. If your lecturer requires MySQL 8, test the project on that version as well.
+The local WampServer installation uses Apache/PHP 8.5.13 and MySQL 9.7.4. InfinityFree uses PHP 8.4.29 and MariaDB 11.8.10. The recorded automated assessment tests used PHP 8.3.37 and MySQL 9.7.4. The assessment stack specifies MySQL 8; compatibility with MySQL 8 has not yet been verified.
 
 ## Project structure
 
@@ -183,7 +183,7 @@ The recorded results describe the version tested on those dates. Recheck affecte
 
 * Chart.js 4.4.7 is supplied by jsDelivr and uses the MIT licence.
 
-* ChatGPT/Gemini assisted with application code, image creation, documentation and testing. Check the actual test records for what was run.
+* ChatGPT and OpenAI image generation assisted with application code, image creation, documentation and testing. Check the actual test records for what was run.
 
 * Team members should add their own contribution details and signatures to the assessment report.
 
