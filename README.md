@@ -6,11 +6,17 @@ Sarawak Heritage Market is a simulated online shop for Sarawak handicrafts. It w
 
 ## Features
 
-- Browse Pua Kumbu Textiles, Beadwork, Rattan Crafts and Wood Carvings.
-- Search and filter products by category and price, sort results, and browse multiple pages.
-- View product details, enlarge an image and add items to a cart.
-- Register, sign in, edit a profile, upload a profile photo, check out and view orders and receipts.
-- Use the admin dashboard to view sales charts, manage products and categories, update orders and review audit records.
+* Browse Pua Kumbu Textiles, Beadwork, Rattan Crafts and Wood Carvings.
+
+* Search and filter products by category and price, sort results, and browse multiple pages.
+
+* View product details, enlarge an image and add items to a cart.
+
+* Register, sign in (with a 3-attempt / 60-second lockout and live countdown), edit a profile, upload a profile photo, change password, check out and view orders (with a 4-step progress bar) and printable receipts.
+
+* Show unified stock status indicators (`Sold Out` for 0, `Only X left` for 1–3) on product cards and admin low-stock alerts.
+
+* Use the admin dashboard to view sales charts, manage products and categories, update orders and review responsive tables for members (with order counts), transactions and audit records.
 
 The cart is stored in the browser session and remains available when a guest signs in in the same browser. Checkout checks current prices and stock on the server.
 
@@ -22,7 +28,7 @@ This local installation has used Apache/PHP 8.5.13 and MySQL 9.7.4 in WampServer
 
 ## Project structure
 
-```text
+```
 sarawak-heritage-market/
 ├── public/                  Website entry point, CSS, JavaScript and images
 │   └── index.php            Main entry point
@@ -35,29 +41,33 @@ sarawak-heritage-market/
 └── README.md
 ```
 
-Important pages include `views/pages/home.php`, `shop.php`, `product.php`, `account.php`, `orders.php` and `admin.php`. The main stylesheet for the market design is `public/assets/css/market.css`.
+Important pages include `views/pages/home.php`, `shop.php`, `product.php`, `account.php`, `orders.php` and `admin.php`. The main stylesheet for the market design is `public/assets/css/market.css`, with additional styles in `public/assets/css/enhancements.css`.
 
 ## Start the project with WampServer
 
 1. Install and start WampServer. Make sure Apache and MySQL are running. Select MySQL in phpMyAdmin if both MySQL and MariaDB are available.
+
 2. Place the project folder here:
 
-   ```text
+   ```
    C:\wamp64\www\sarawak-heritage-market
    ```
 
 3. Open phpMyAdmin from the WampServer menu or visit `http://localhost/phpmyadmin/`.
+
 4. Import `database/schema.sql`, followed by `database/seed.sql`. The schema script creates and selects the `sarawak_heritage_market` database. The seed script adds the four categories and sample products.
+
 5. In the project folder, make a copy of `config.example.php` and name the copy `config.local.php`. Edit the copy to match your MySQL connection. The example uses:
 
-   ```php
+   ```
    'dsn' => 'mysql:host=127.0.0.1;port=3306;dbname=sarawak_heritage_market;charset=utf8mb4',
    'user' => 'root',
    'password' => '',
    ```
 
    Use your actual MySQL port, username and password if they are different. Enable the PHP `pdo_mysql`, `mbstring` and `fileinfo` extensions in WampServer.
-6. Open the website at [http://localhost/sarawak-heritage-market/public/](http://localhost/sarawak-heritage-market/public/). Click the logo to return to the homepage.
+
+6. Open the website at <http://localhost/sarawak-heritage-market/public/>. Click the logo to return to the homepage.
 
 `localhost` opens the website on your own computer. Each teammate needs their own running server, database and `config.local.php`.
 
@@ -72,17 +82,19 @@ The optional `database/apply-product-details.php` script updates sample product 
 The following accounts were created in the current local WampServer database. They are demo credentials for local assessment use only.
 
 | Role | Email | Password | Use |
-| --- | --- | --- | --- |
+| ----- | ----- | ----- | ----- |
 | Member 1 | `member.demo@example.test` | `MemberDemo1!` | Cart, checkout, profile and orders |
 | Admin | `admin.demo@example.test` | `AdminDemo1!` | Dashboard and store management |
 
 A newly imported database does **not** automatically create these accounts. To create them on another computer:
 
 1. Open the website and select **Sign in → Create an account**.
+
 2. Register a member account. Register a separate account for the administrator using valid details and a password that meets the rules shown on the form.
+
 3. In phpMyAdmin, select `sarawak_heritage_market`, open the **SQL** tab, and run the following after replacing the example email with the email of the account you registered:
 
-   ```sql
+   ```
    UPDATE accounts SET role = 'admin' WHERE email = 'your-admin@example.test';
    ```
 
@@ -96,11 +108,17 @@ For registration testing, use a new email. A second member account can help demo
 
 ## Try the main functions
 
-1. Open **Shop**, search for a craft, and try the category, price and sort filters.
-2. Add an item to the cart. Sign in as Member 1 when ready to check out.
-3. Choose a simulated successful or failed payment. Open **Orders** to view the order and receipt.
-4. Sign out, then sign in as Admin. Open **Admin** and use its section links to view the dashboard, orders, categories, products, members and audit log.
-5. In **Products**, expand an item to edit its information or upload an image. Changes to price, stock and order status are recorded in the audit log.
+1. Open **Shop**, search for a craft, and try the category, price and sort filters. Notice the `Sold Out` / `Only X left` stock badges on low or zero-stock items.
+
+2. Add an item to the cart. Sign in as Member 1 when ready to check out. (Entering a wrong password 3 times locks login for 60 seconds with a live countdown.)
+
+3. Choose a simulated successful or failed payment. Open **Orders** to view the order progress bar and receipt, and try the **Print receipt** button.
+
+4. Open **Account** and expand **Change password** to update your password.
+
+5. Sign out, then sign in as Admin. Open **Admin** and use its section links to view the dashboard, orders, categories, products, members (with order counts), transactions and audit log.
+
+6. In **Products**, expand an item to edit its information or upload an image. Changes to price, stock and order status are recorded in the audit log.
 
 Successful simulated payment reduces stock. A failed simulated payment creates a failed order without reducing stock. No real payment is taken.
 
@@ -115,18 +133,28 @@ Real email delivery requires a suitable mail transport and separate verification
 ## Business rules
 
 1. A product name must be unique within its category.
+
 2. Only available products can be purchased.
+
 3. The server checks the current price and available stock at checkout.
+
 4. An order can only move through allowed status transitions.
+
 5. Order items keep their price at the time of purchase.
+
+6. Login is rate-limited to 3 consecutive failed attempts, triggering a 60-second lockout.
+
+7. Changing a password verifies the current password, checks strength rules, prevents reusing the old password, and regenerates the session ID.
 
 Two additional lecturer-assigned rules are **pending** until their wording is provided. Add checkout rules in `src/actions/checkout.php`, product rules in `src/actions/admin_product.php`, or status rules in `src/actions/admin_order.php`, as appropriate, and update the tests.
 
 ## Testing
 
-- `tests/ASSESSMENT-RESULTS.md` contains 15 recorded checks run on 15 December 2026 against a separate test database and application copy.
-- `tests/ASSESSMENT-RESULTS-20261208.md` records an earlier version.
-- Read `tests/README.md` before rerunning the scripts. They use machine-specific paths and modify test data, so configure a separate disposable database and application copy.
+* `tests/ASSESSMENT-RESULTS.md` contains 15 recorded checks run on 15 December 2026 against a separate test database and application copy.
+
+* `tests/ASSESSMENT-RESULTS-20261208.md` records an earlier version.
+
+* Read `tests/README.md` before rerunning the scripts. They use machine-specific paths and modify test data, so configure a separate disposable database and application copy.
 
 The recorded results describe the version tested on those dates. Recheck affected functions after later changes and record actual results. In particular, repeat the complete checkout and email tests in the environment used for assessment.
 
@@ -137,18 +165,26 @@ The recorded results describe the version tested on those dates. Recheck affecte
 ## How a product search works
 
 1. The visitor enters a search or filter in `views/pages/shop.php`.
+
 2. `public/assets/js/catalogue.js` sends a `fetch()` request to `public/index.php?page=api`.
+
 3. `src/request.php` calls `catalogue()` in `src/queries/catalogue.php`.
+
 4. PDO runs SQL with bound filter values and a JOIN between products and categories.
+
 5. PHP returns JSON, and JavaScript updates the product cards and pagination without reloading the page.
 
 ## Images, credits and AI assistance
 
-- The Sarawak Heritage Market logo was supplied by the project owner.
-- The hero and sample product images were created with OpenAI image generation. They are illustrative images for the mock shop.
-- Chart.js 4.4.7 is supplied by jsDelivr and uses the MIT licence.
-- ChatGPT assisted with application code, image creation, documentation and testing. Check the actual test records for what was run.
-- Team members should add their own contribution details and signatures to the assessment report.
+* The Sarawak Heritage Market logo was supplied by the project owner.
+
+* The hero and sample product images were created with OpenAI image generation. They are illustrative images for the mock shop.
+
+* Chart.js 4.4.7 is supplied by jsDelivr and uses the MIT licence.
+
+* ChatGPT/Gemini assisted with application code, image creation, documentation and testing. Check the actual test records for what was run.
+
+* Team members should add their own contribution details and signatures to the assessment report.
 
 ## Deployment and GitHub
 
