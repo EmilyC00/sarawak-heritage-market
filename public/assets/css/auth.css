@@ -38,6 +38,12 @@
     padding-right: 2.7rem;
 }
 
+/* Hide the browser's built-in password reveal button in Edge. */
+.password-input input::-ms-reveal,
+.password-input input::-ms-clear {
+    display: none;
+}
+
 .password-input > button.password-toggle[data-password-toggle] {
     position: absolute;
     top: 50%;

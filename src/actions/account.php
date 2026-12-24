@@ -3,7 +3,7 @@
 
     // Actions: register, profile. Included from src/request.php; $action is already set.
 
-    if (in_array($action, ['profile', 'profile_avatar'], true) && !$user) { go('login'); }
+  if (in_array($action, ['profile', 'profile_avatar', 'change_password'], true) && !$user) { go('login'); }
 
     function saveProfileAvatar(array $upload): string {
         if ($upload['error'] !== UPLOAD_ERR_OK || $upload['size'] > 2097152 || !is_uploaded_file($upload['tmp_name'])) {
@@ -24,6 +24,34 @@
         $newImage = PUBLIC_PATH.'/'.$avatar;
         run('UPDATE accounts SET avatar_path=? WHERE id=?', [$avatar, $user['id']]);
         unset($newImage);
+        go('profile');
+    }
+
+    if ($action === 'change_password') {
+        $current = is_string($_POST['current_password'] ?? null) ? $_POST['current_password'] : '';
+        $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+
+        if (!password_verify($current, $user['password_hash'])) {
+            throw new DomainException('Current password is incorrect.');
+        }
+
+        if (strlen($password) < 10
+            || strlen($password) > 64
+            || !preg_match('/[A-Z]/', $password)
+            || !preg_match('/[a-z]/', $password)
+            || !preg_match('/[0-9]/', $password)
+            || !preg_match('/[^A-Za-z0-9\s]/', $password)
+            || $password !== ($_POST['confirm'] ?? null)) {
+            throw new DomainException('Use 10–64 characters with uppercase, lowercase, number and symbol. Confirm the same password.');
+        }
+
+        if (password_verify($password, $user['password_hash'])) {
+            throw new DomainException('New password must be different from your current password.');
+        }
+
+        run('UPDATE accounts SET password_hash=? WHERE id=?', [password_hash($password, PASSWORD_DEFAULT), $user['id']]);
+        session_regenerate_id(true);
+        $_SESSION['profile_notice'] = 'Password updated successfully.';
         go('profile');
     }
 
